@@ -1,4 +1,5 @@
 import pygame
+pygame.init()
 
 screen = pygame.display.set_mode((1280, 640))
 
@@ -8,7 +9,8 @@ while running:
         if event.type == pygame.QUIT:
             running = False
              
-            
+    screen.fill((68,216,242))
+    screen.blit(intro_text,(intro_text_rect))
     pygame.display.flip()
 pygame.quit()
     
