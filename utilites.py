@@ -1,11 +1,16 @@
 import pygame
+pygame.init()
 
+def quit_game():
+    pygame.quit()
+    exit(0)
+    
 character_sheet = pygame.image.load('spritesheet-characters-default.png')
 enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
 tilemap = pygame.image.load('spritesheet-enemies-default.png')
 
-font = pygame.font.Font('KarmaFuture.ttf', 200)
+font = pygame.font.Font('KarmaFuture.ttf', 100)
 
-intro_text = font.render('Welcome To ...', True, (242, 168, 54))
-intro_text_rect = intro_text.get_rect()
-intro_text.center = (640, 320)
+text_1 = font.render("A Hero's Journey", True, (242, 168, 54))
+text_1_rect = text_1.get_rect()
+text_1_rect.center = (640, 256)
