@@ -25,8 +25,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
             
-        hero.move()     
+        hero.move()
     screen.fill((68,216,242))
+    hero.update()
     hero.draw(screen)
     pygame.display.flip()
 pygame.quit()
