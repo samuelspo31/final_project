@@ -14,3 +14,7 @@ font = pygame.font.Font('KarmaFuture.ttf', 100)
 text_1 = font.render("A Hero's Journey", True, (242, 168, 54))
 text_1_rect = text_1.get_rect()
 text_1_rect.center = (640, 256)
+
+text_2 = font.render("Game Over", True, (242, 168, 54))
+text_2_rect = text_2.get_rect()
+text_2_rect.center = (640, 256)

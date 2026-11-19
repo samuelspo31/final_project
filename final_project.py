@@ -2,6 +2,7 @@ import pygame
 pygame.init()
 from utilites import *
 screen = pygame.display.set_mode((1280, 640))
+clock = pygame.Clock()
 
 from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
@@ -31,7 +32,6 @@ while running:
             my_screen = 'level_2'
             hero.rect.left = 0 # sets new position for next screen
             
-        hero.move()
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
@@ -41,7 +41,7 @@ while running:
             my_screen = 'level_3'
             hero.rect.left = 0
             
-        hero.move()
+        
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
@@ -51,7 +51,7 @@ while running:
             my_screen = 'level_4'
             hero.rect.left = 0
             
-        hero.move()
+        
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
@@ -61,7 +61,6 @@ while running:
             my_screen = 'level_5'
             hero.rect.left = 0
             
-        hero.move()
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
@@ -70,10 +69,10 @@ while running:
         if hero.rect.left > 1280:
             running = False
             
-        hero.move()
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
+    clock.tick(60)
     pygame.display.flip()
     
 running = True
@@ -83,7 +82,7 @@ while running:
             quit_game()
         
     screen.fill((68,216,242))
-    screen.blit(text_1,(text_1_rect))
+    screen.blit(text_2,(text_2_rect))
     pygame.display.flip()
 pygame.quit()
 
