@@ -17,7 +17,7 @@ class Player(pygame.sprite.Sprite):
         
         self.vx = 0
         self.vy = 0
-    
+        self.health = 2
     def handle_event(self, event):
         pass
         
@@ -32,7 +32,7 @@ class Player(pygame.sprite.Sprite):
         elif pressed_key[pygame.K_a]:
             self.image.blit(self.character_sheet, (0,0), (self.brown_left))
             self.vx = -5
-        elif self.vx == 0:       
+        else:       
             self.image.blit(self.character_sheet,(0,0), (self.brown_idle))
             self.vx = 0
         
@@ -40,8 +40,8 @@ class Player(pygame.sprite.Sprite):
             self.vy = 0
             if pressed_key[pygame.K_w]:
                 self.vy -= 5
-            if self.vy < 0:
-                self.image.blit(self.character_sheet,(0,0), (self.brown_jump))
+        if self.vy < 0:
+            self.image.blit(self.character_sheet,(0,0), (self.brown_jump))
         
         self.rect.x += self.vx
         self.rect.y += self.vy
@@ -49,16 +49,7 @@ class Player(pygame.sprite.Sprite):
             
     def move(self):
         pass
-        pressed_key = pygame.key.get_pressed() # 
-        if pressed_key[pygame.K_d]:
-            self.image.blit(character_sheet, (0,0), (645,0,128,128))
-            self.vx = 1
-        elif pressed_key[pygame.K_a]:
-            self.image.blit(character_sheet, (0,0), (516, 0, 128,128))
-            self.vx = -1
-        else:
-            self.image.blit(character_sheet,(0,0), (387, 0, 128,128))
-            self.vx = 0
+        
                 
     def draw(self, screen):
         screen.blit(self.image, self.rect)

@@ -6,7 +6,7 @@ clock = pygame.Clock()
 
 from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
-hero = Player((200,100))
+hero = Player((64,640-64))
 
 running = True
 while running:
