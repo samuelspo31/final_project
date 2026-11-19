@@ -36,9 +36,9 @@ class Player(pygame.sprite.Sprite):
             self.image.blit(self.character_sheet,(0,0), (self.brown_idle))
             self.vx = 0
         
-        if self.rect.bottom == 640:
+        if self.rect.bottom == 640: #will change to collide with ground
             self.vy = 0
-            if pressed_key[pygame.K_w]:
+            if pressed_key[pygame.K_w]: #if the rect is at 640, then you can only jump
                 self.vy -= 5
         if self.vy < 0:
             self.image.blit(self.character_sheet,(0,0), (self.brown_jump))
