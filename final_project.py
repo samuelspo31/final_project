@@ -3,11 +3,11 @@ pygame.init()
 from utilites import *
 screen = pygame.display.set_mode((1280, 640))
 clock = pygame.Clock()
+import time
 
-from player import Player
+from player import Player, Structure
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
 hero = Player((64,640-64))
-
 running = True
 while running:
     for event in pygame.event.get():
@@ -15,7 +15,7 @@ while running:
             quit_game()
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE: #hitting spacebar will transfer player to playing screen
             running = False
-        
+            
     screen.fill((68,216,242))
     screen.blit(text_1,(text_1_rect))
     pygame.display.flip()
@@ -72,6 +72,7 @@ while running:
         screen.fill((68,216,242))
         hero.update()
         hero.draw(screen)
+    
     clock.tick(60)
     pygame.display.flip()
     

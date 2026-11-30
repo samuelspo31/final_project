@@ -6,8 +6,15 @@ def quit_game():
     exit(0)
     
 character_sheet = pygame.image.load('spritesheet-characters-default.png')
-enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
-tilemap = pygame.image.load('spritesheet-enemies-default.png')
+
+
+brown_idle = (character_sheet, (0,0),(387,0,128,128))
+brown_right = pygame.Rect(645,0,128,128)
+brown_left =pygame.Rect(516,0,128,128)
+brown_jump = pygame.Rect(774,0,128,128)
+
+#enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
+#tilemap = pygame.image.load('spritesheet-enemies-default.png')
 
 font = pygame.font.Font('KarmaFuture.ttf', 100)
 
@@ -18,3 +25,11 @@ text_1_rect.center = (640, 256)
 text_2 = font.render("Game Over", True, (242, 168, 54))
 text_2_rect = text_2.get_rect()
 text_2_rect.center = (640, 256)
+
+#score_text = font.render("00000", True, (121, 84, 27))
+#score__text_rect = score_text.get_rect()
+#score__text_rect.center = (640, 128)
+#score = score_text.split(int("00000"))
+
+#sound = pygame.mixer.Sound('')
+#pygame.mixer.Sound.play(sound)
