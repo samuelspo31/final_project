@@ -16,6 +16,8 @@ level4_blocks = create_level(scene_4)
 level5_blocks = create_level(scene_5)
 score = 0
 coins = []
+powerups = []
+fireballs = []
 
 running = True
 while running:
@@ -35,6 +37,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            if hero.gain_powerup:
+                fireballs.append(Fireball(hero.rect.centerx, hero.rect.centery, hero.face))
     if my_screen == 'level_1':
             
         if hero.rect.left > 1280: #when character's left rectanlge goes past screen, a new screen blits
@@ -48,7 +53,7 @@ while running:
             blocks.draw(screen)
         for coin in coins:
             coin.draw(screen)
-        hero.update(level1_blocks,coins)
+        hero.update(level1_blocks,coins,powerups)
         hero.draw(screen)
     
         
@@ -63,7 +68,7 @@ while running:
             blocks.draw(screen)
         for coin in coins:
             coin.draw(screen)
-        hero.update(level2_blocks,coins)
+        hero.update(level2_blocks,coins,powerups)
         hero.draw(screen)
     
         
@@ -78,7 +83,7 @@ while running:
             blocks.draw(screen)
         for coin in coins:
             coin.draw(screen)
-        hero.update(level3_blocks,coins)
+        hero.update(level3_blocks,coins,powerups)
         hero.draw(screen)
     
         
@@ -93,7 +98,7 @@ while running:
             blocks.draw(screen)
         for coin in coins:
             coin.draw(screen)
-        hero.update(level4_blocks,coins)
+        hero.update(level4_blocks,coins,powerups)
         hero.draw(screen)
     
         
@@ -106,14 +111,27 @@ while running:
             blocks.draw(screen)
         for coin in coins:
             coin.draw(screen)
-        hero.update(level5_blocks,coins)
+        hero.update(level5_blocks,coins,powerups)
         hero.draw(screen)
-    if hero.rect.top > 640:
+    if hero.rect.top > 640 or hero.health == 0:
         running = False
     for coin in coins:
         if hero.rect.colliderect(coin.rect):
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
             score += 10
+    for powerup in powerups:
+        powerup.draw(screen)
+        if hero.rect.colliderect(powerup.rect):
+            powerups.remove(powerup)
+            hero.gain_powerup = True
+            score += 50
+            if hero.health < 3:
+                hero.health += 1
+    for fireball in fireballs:
+        fireball.update()
+        fireball.draw(screen)
+        if fireball.rect.right < 0 or fireball.rect.left >1280:
+            fireballs.remove(fireball)
     score_text = small_font.render(f"{score}", True, (100, 84, 27))
     score_text_rect = (32, 32)
     screen.blit(score_text,(score_text_rect))
@@ -131,6 +149,4 @@ while running:
     pygame.display.flip()
 pygame.quit()
 
-#if event.type == pygame.KEYDOWN and event.key == pygame.K_a:
             
-    

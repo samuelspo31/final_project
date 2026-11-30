@@ -18,19 +18,21 @@ class Player(pygame.sprite.Sprite):
         self.vx = 0
         self.vy = 0
         
-    def handle_event(self, event):
-        pass
+        self.gain_powerup = False
+        self.face = 'right'
+        self.health = 2
         
-        
-    def update(self, blocks, coins):
+    def update(self, blocks, coins, powerups):
         pressed_key = pygame.key.get_pressed()
         
         if pressed_key[pygame.K_d]:
             self.image = self.brown_right
             self.vx = 7
+            self.face = 'right'
         elif pressed_key[pygame.K_a]:
             self.image = self.brown_left
             self.vx = -7
+            self.face = 'left'
         else:       
             self.image = self.brown_idle
             self.vx = 0
@@ -46,9 +48,9 @@ class Player(pygame.sprite.Sprite):
         self.vy += .5
         self.rect.y += self.vy
         ground = False
-        ceiling = False
+        ceiling = False #setting a ground and ceiling for vertical physics
         for block in blocks:
-            if self.rect.colliderect(block.rect):
+            if self.rect.colliderect(block.rect): # if player collides with each block, this happens
                 if self.vy > 0:
                     self.rect.bottom = block.rect.top
                     self.vy = 0
@@ -57,9 +59,13 @@ class Player(pygame.sprite.Sprite):
                     ceiling = True
                     ceiling_bottom = block.rect.bottom
                     if block.letter == 'C':
-                        coins.append(Coin(block.rect.x, block.rect.y -64))
+                        coins.append(Coin(block.rect.x, block.rect.y -64))#if block is a coin block and you collide with it, it spawns a coin
                         block.letter = 'N'
-                        block.image = block.inactive_coinblock
+                        block.image = block.inactive_coinblock #becomes inactive once you collide with it
+                    elif block.letter == 'B':
+                        powerups.append(Powerup(block.rect.x, block.rect.y -64))
+                        block.letter = 'I'
+                        block.image = block.inactive_powerblock
         if ceiling:
             self.rect.top = ceiling_bottom
             self.vy = 0
@@ -68,7 +74,6 @@ class Player(pygame.sprite.Sprite):
                 self.vy -= 15
         if self.vy < 0:
             self.image = self.brown_jump
-        
                 
     def draw(self, screen):
         screen.blit(self.character_sheet, (self.rect.x -16, self.rect.y - 32), self.image) #blits the image from its source (character_sheet) on a certain area which is self.rect

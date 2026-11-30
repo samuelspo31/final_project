@@ -10,7 +10,7 @@ class Structure(pygame.sprite.Sprite):
         self.tilemap = pygame.image.load('spritesheet-tiles-default.png').convert_alpha()
         
         active_powerblock = pygame.Rect(390, 0, 64, 64)
-        inactive_powerblock =  pygame.Rect(325, 0, 64, 64)  
+        self.inactive_powerblock =  pygame.Rect(325, 0, 64, 64)  
         ground = pygame.Rect(715,585, 64,64)
         platform = pygame.Rect(1040, 0,64,64)
         active_coinblock = pygame.Rect(130,0,64,64)
@@ -54,3 +54,29 @@ def create_level(level):
                 x+=64
             y+=64 #by adding x and y, a block will be blitted at a certain x and y
         return blocks #returns the blocks in a level
+    
+class Powerup(pygame.sprite.Sprite):
+    def __init__(self, x, y):
+        super().__init__()
+        self.rect = pygame.Rect(x,y,64,64)
+        self.tilemap = pygame.image.load('spritesheet-tiles-default.png').convert_alpha()
+        self.image = pygame.Rect(325,195,64,64)
+        
+    def draw(self, screen):
+        screen.blit(self.tilemap, self.rect, self.image)
+    
+class Fireball(pygame.sprite.Sprite):
+    def __init__(self,x,y,direction):
+        super().__init__()
+        self.rect = pygame.Rect(x,y,25,25)
+        if direction == 'right':
+            self.vx = 12
+        else:
+            self.vx = -12
+        self.image = pygame.image.load('fireball.png')
+        self.image.set_colorkey((255,255,255))
+    def update(self):
+        self.rect.x += self.vx
+        
+    def draw(self,screen):
+        screen.blit(self.image, self.rect)
