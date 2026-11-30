@@ -8,9 +8,13 @@ import time
 
 from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
-hero = Player((64,640-64))
+hero = Player((64,640-128))
 level1_blocks = create_level(scene_1)
 level2_blocks = create_level(scene_2)
+level3_blocks = create_level(scene_3)
+level4_blocks = create_level(scene_4)
+level5_blocks = create_level(scene_5)
+coins = []
 running = True
 while running:
     for event in pygame.event.get():
@@ -33,55 +37,80 @@ while running:
             
         if hero.rect.left > 1280: #when character's left rectanlge goes past screen, a new screen blits
             my_screen = 'level_2'
+            coins = []
+            hero.rect.bottom = 640-64
             hero.rect.left = 0 # sets new position for next screen
-            
         screen.fill((68,216,242))
         
         for blocks in level1_blocks:
             blocks.draw(screen)
-        hero.update()
+        for coin in coins:
+            coin.draw(screen)
+        hero.update(level1_blocks,coins)
         hero.draw(screen)
+    
         
-        
-    if my_screen == 'level_2':
+    elif my_screen == 'level_2':
         if hero.rect.left > 1280:
             my_screen = 'level_3'
             hero.rect.left = 0
-            
+            coins = []
         
         screen.fill((68,216,242))
         for blocks in level2_blocks:
             blocks.draw(screen)
-        hero.update()
+        for coin in coins:
+            coin.draw(screen)
+        hero.update(level2_blocks,coins)
         hero.draw(screen)
+    
         
-    if my_screen == 'level_3':
+    elif my_screen == 'level_3':
         if hero.rect.left > 1280:
             my_screen = 'level_4'
             hero.rect.left = 0
-            
+            coins = []
         
         screen.fill((68,216,242))
-        hero.update()
+        for blocks in level3_blocks:
+            blocks.draw(screen)
+        for coin in coins:
+            coin.draw(screen)
+        hero.update(level3_blocks,coins)
         hero.draw(screen)
+    
         
-    if my_screen == 'level_4':
+    elif my_screen == 'level_4':
         if hero.rect.left > 1280:
             my_screen = 'level_5'
             hero.rect.left = 0
+            coins = []
             
         screen.fill((68,216,242))
-        hero.update()
-        hero.draw(screen)
-        
-    if my_screen == 'level_5':
-        if hero.rect.left > 1280:
-            running = False
-            
-        screen.fill((68,216,242))
-        hero.update()
+        for blocks in level4_blocks:
+            blocks.draw(screen)
+        for coin in coins:
+            coin.draw(screen)
+        hero.update(level4_blocks,coins)
         hero.draw(screen)
     
+        
+    elif my_screen == 'level_5':
+        if hero.rect.left > 1280:
+            coins = []
+            running = False
+        screen.fill((68,216,242))
+        for blocks in level5_blocks:
+            blocks.draw(screen)
+        for coin in coins:
+            coin.draw(screen)
+        hero.update(level5_blocks,coins)
+        hero.draw(screen)
+    if hero.rect.top > 640:
+        running = False
+    for coin in coins:
+        if hero.rect.colliderect(coin.rect):
+            coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
     clock.tick(60)
     pygame.display.flip()
     

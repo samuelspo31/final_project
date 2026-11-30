@@ -6,13 +6,15 @@ class Structure(pygame.sprite.Sprite):
     def __init__(self, letter, x, y): 
         super().__init__()
         self.rect = pygame.Rect(x,y,64,64)
+        self.letter = letter
         self.tilemap = pygame.image.load('spritesheet-tiles-default.png').convert_alpha()
         
-        
-        active_powerblock = pygame.Rect(325, 0, 64, 64)
-        inactive_powerblock =  pygame.Rect(390, 0, 64, 64)  
+        active_powerblock = pygame.Rect(390, 0, 64, 64)
+        inactive_powerblock =  pygame.Rect(325, 0, 64, 64)  
         ground = pygame.Rect(715,585, 64,64)
         platform = pygame.Rect(1040, 0,64,64)
+        active_coinblock = pygame.Rect(130,0,64,64)
+        self.inactive_coinblock = pygame.Rect(65,0,64,64)
         
         if letter == 'G':
             self.image = ground
@@ -22,23 +24,33 @@ class Structure(pygame.sprite.Sprite):
             self.image = inactive_powerblock
         elif letter == 'P':
             self.image = platform
+        elif letter == 'C':
+            self.image = active_coinblock
+        elif letter == 'N':
+            self.image = self.inactive_coinblock
                           
     def draw(self, screen):
         screen.blit(self.tilemap, self.rect, self.image)
+        
+class Coin(pygame.sprite.Sprite):
+    def __init__(self, x,y):
+        super().__init__()
+        self.rect = pygame.Rect(x,y,64,64)
+        self.tilemap = pygame.image.load('spritesheet-tiles-default.png').convert_alpha()
+        self.image = pygame.Rect(0,130,64,64)
+        
+    def draw(self, screen):
+        screen.blit(self.tilemap, self.rect, self.image)
+        
 
 def create_level(level):
-        blocks = []
-        y = 0
-        for row in level:
-            x = 0
+        blocks = [] #will contain every block I will use
+        y = 0 #starts at the top of the screen
+        for row in level: 
+            x = 0 #starts at the left of the screen
             for letter in row:
-                if letter in ('G', 'B', 'I', 'P'):
-                    blocks.append(Structure(letter,x,y))
+                if letter in ('G', 'B', 'I', 'P', 'C', 'N'):
+                    blocks.append(Structure(letter,x,y)) #appends the image to the list
                 x+=64
-            y+=64
-        return blocks
-        
-        
-        
-        
-        
+            y+=64 #by adding x and y, a block will be blitted at a certain x and y
+        return blocks #returns the blocks in a level
