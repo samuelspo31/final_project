@@ -1,13 +1,16 @@
 import pygame
 pygame.init()
 from utilites import *
+from structure import *
 screen = pygame.display.set_mode((1280, 640))
 clock = pygame.Clock()
 import time
 
-from player import Player, Structure
+from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
 hero = Player((64,640-64))
+level1_blocks = create_level(scene_1)
+level2_blocks = create_level(scene_2)
 running = True
 while running:
     for event in pygame.event.get():
@@ -33,8 +36,12 @@ while running:
             hero.rect.left = 0 # sets new position for next screen
             
         screen.fill((68,216,242))
+        
+        for blocks in level1_blocks:
+            blocks.draw(screen)
         hero.update()
         hero.draw(screen)
+        
         
     if my_screen == 'level_2':
         if hero.rect.left > 1280:
@@ -43,6 +50,8 @@ while running:
             
         
         screen.fill((68,216,242))
+        for blocks in level2_blocks:
+            blocks.draw(screen)
         hero.update()
         hero.draw(screen)
         

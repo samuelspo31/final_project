@@ -7,14 +7,8 @@ def quit_game():
     
 character_sheet = pygame.image.load('spritesheet-characters-default.png')
 
-
-brown_idle = (character_sheet, (0,0),(387,0,128,128))
-brown_right = pygame.Rect(645,0,128,128)
-brown_left =pygame.Rect(516,0,128,128)
-brown_jump = pygame.Rect(774,0,128,128)
-
-#enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
-#tilemap = pygame.image.load('spritesheet-enemies-default.png')
+enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
+tilemap = pygame.image.load('spritesheet-tiles-default.png')
 
 font = pygame.font.Font('KarmaFuture.ttf', 100)
 
@@ -33,3 +27,28 @@ text_2_rect.center = (640, 256)
 
 #sound = pygame.mixer.Sound('')
 #pygame.mixer.Sound.play(sound)
+
+scene_1 = ['....................',
+           '....................',
+           '....................',
+           '.....PPPBP..........',
+           '................PP..',
+           '............PP......',
+           '.......PP...........',
+           '....................',
+           '....................',
+           'GGGGGGGGGGGGGGGGGGGG',
+           ]
+
+scene_2 = ['....................',
+           '....................',
+           '.......PP...........',
+           '............PBP.....',
+           '....................',
+           '......PPP...........',
+           '....................',
+           '..............PP....',
+           '....................',
+           'GGGGGGG..GGGGGGGGG..'
+           ]
+           
