@@ -21,8 +21,11 @@ class Player(pygame.sprite.Sprite):
         self.gain_powerup = False
         self.face = 'right'
         self.health = 2
+        self.health_timer = 0
         
     def update(self, blocks, coins, powerups):
+        if self.health_timer > 0:
+            self.health_timer -= 1
         pressed_key = pygame.key.get_pressed()
         
         if pressed_key[pygame.K_d]:

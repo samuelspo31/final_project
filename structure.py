@@ -80,3 +80,42 @@ class Fireball(pygame.sprite.Sprite):
         
     def draw(self,screen):
         screen.blit(self.image, self.rect)
+        
+class Spike(pygame.sprite.Sprite):
+    def __init__(self, x, y, min_y, max_y, speed = 3):
+        super().__init__()
+        self.enemy_sheet = pygame.image.load('spritesheet-enemies-default.png').convert_alpha()
+        self.image = pygame.Rect(0,260,64,64)
+        self.rect = pygame.Rect(x,y,64,64)
+        self.min_y = min_y
+        self.max_y = max_y
+        self.vy = speed
+        
+    def update(self,hero):
+        self.rect.y += self.vy
+        if self.rect.top <= self.min_y or self.rect.bottom >= self.max_y:
+            self.vy *= -1
+            
+    def draw(self,screen):
+        screen.blit(self.enemy_sheet, self.rect, self.image)
+        
+class Blob(pygame.sprite.Sprite):
+    def __init__(self, x, y, speed = 2):
+        super().__init__()
+        self.enemy_sheet = pygame.image.load('spritesheet-enemies-default.png').convert_alpha()
+        self.image = pygame.Rect(0,325,64,64)
+        self.rect = pygame.Rect(x,y,64,64)
+        self.speed = speed
+    def update(self,hero):
+        if self.rect.centerx < hero.rect.centerx:
+            self.rect.x += self.speed
+        elif self.rect.centerx > hero.rect.centerx:
+            self.rect.x -= self.speed
+        
+        if self.rect.centery < hero.rect.centery:
+            self.rect.y += self.speed
+        elif self.rect.centery > hero.rect.centery:
+            self.rect.y -= self.speed
+    
+    def draw(self, screen):
+        screen.blit(self.enemy_sheet, self.rect, self.image)
