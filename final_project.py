@@ -14,7 +14,9 @@ level2_blocks = create_level(scene_2)
 level3_blocks = create_level(scene_3)
 level4_blocks = create_level(scene_4)
 level5_blocks = create_level(scene_5)
+score = 0
 coins = []
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -111,6 +113,10 @@ while running:
     for coin in coins:
         if hero.rect.colliderect(coin.rect):
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
+            score += 10
+    score_text = small_font.render(f"{score}", True, (100, 84, 27))
+    score_text_rect = (32, 32)
+    screen.blit(score_text,(score_text_rect))
     clock.tick(60)
     pygame.display.flip()
     
