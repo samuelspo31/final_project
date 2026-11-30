@@ -2,6 +2,7 @@ import pygame
 from utilites import *
 pygame.init()
 from structure import *
+jump_sound = pygame.mixer.Sound('sfx_jump.ogg')
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, position):
@@ -66,7 +67,7 @@ class Player(pygame.sprite.Sprite):
                         block.letter = 'N'
                         block.image = block.inactive_coinblock #becomes inactive once you collide with it
                     elif block.letter == 'B':
-                        powerups.append(Powerup(block.rect.x, block.rect.y -64))
+                        powerups.append(Powerup(block.rect.x, block.rect.y -64))# if we collide with a powerup block, it will append a powerup to the list
                         block.letter = 'I'
                         block.image = block.inactive_powerblock
         if ceiling:
@@ -75,6 +76,7 @@ class Player(pygame.sprite.Sprite):
                     
         if pressed_key[pygame.K_w] and ground:
                 self.vy -= 15
+                pygame.mixer.Sound.play(jump_sound)
         if self.vy < 0:
             self.image = self.brown_jump
                 

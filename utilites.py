@@ -12,6 +12,7 @@ tilemap = pygame.image.load('spritesheet-tiles-default.png')
 
 font = pygame.font.Font('KarmaFuture.ttf', 100)
 small_font = pygame.font.Font('KarmaFuture.ttf', 60)
+smaller_font = pygame.font.Font('KarmaFuture.ttf',30)
 text_1 = font.render("A Hero's Journey", True, (242, 168, 54))
 text_1_rect = text_1.get_rect()
 text_1_rect.center = (640, 256)
@@ -20,9 +21,19 @@ text_2 = font.render("Game Over", True, (242, 168, 54))
 text_2_rect = text_2.get_rect()
 text_2_rect.center = (640, 256)
 
+instructions = small_font.render("Click Space to Play", True, (121,84,57))
+instructions_rect = (320, 320)
 
-#sound = pygame.mixer.Sound('')
-#pygame.mixer.Sound.play(sound)
+instructions_1 = smaller_font.render("Find coins! Gain points! Defeat enemies! Good luck!", True, (121,84,57))
+instructions_1_rect = instructions_1.get_rect()
+instructions_1_rect.center = (640, 450)
+                                     
+throw_sound = pygame.mixer.Sound('sfx_throw.ogg')
+hurt_sound = pygame.mixer.Sound('sfx_hurt.ogg')
+jump_sound = pygame.mixer.Sound('sfx_jump.ogg')
+coin_sound = pygame.mixer.Sound('sfx_coin.ogg')
+gem_sound = pygame.mixer.Sound('sfx_gem.ogg')
+#pygame.mixer.Sound.play(jump_sound) plays the sound
 
 scene_1 = ['....................',
            '....................',

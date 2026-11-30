@@ -38,6 +38,8 @@ while running:
             
     screen.fill((68,216,242))
     screen.blit(text_1,(text_1_rect))
+    screen.blit(instructions,(instructions_rect))
+    screen.blit(instructions_1, (instructions_1_rect))
     pygame.display.flip()
     
 
@@ -49,13 +51,15 @@ while running:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             if hero.gain_powerup:
                 fireballs.append(Fireball(hero.rect.centerx, hero.rect.centery, hero.face))
+                pygame.mixer.Sound.play(throw_sound)
     if my_screen == 'level_1':
             
         if hero.rect.left > 1280: #when character's left rectanlge goes past screen, a new screen blits
             my_screen = 'level_2'
             coins = []
+            powerups = []
+            score += 50
             enemies = level_2_enemies
-            hero.rect.bottom = 640-64
             hero.rect.left = 0 # sets new position for next screen
         screen.fill((68,216,242))
         for blocks in level1_blocks:
@@ -71,6 +75,8 @@ while running:
             my_screen = 'level_3'
             hero.rect.left = 0
             coins = []
+            powerups = []
+            score += 50
             enemies = level_3_enemies
         screen.fill((68,216,242))
         for blocks in level2_blocks:
@@ -86,6 +92,8 @@ while running:
             my_screen = 'level_4'
             hero.rect.left = 0
             coins = []
+            powerups = []
+            score += 50
             enemies = level_4_enemies
         screen.fill((68,216,242))
         for blocks in level3_blocks:
@@ -100,7 +108,9 @@ while running:
         if hero.rect.left > 1280:
             my_screen = 'level_5'
             hero.rect.left = 0
-            coins = []
+            coins = [] # setting coins to nothing for the next screen so they don't appear on the next screen if you don't collect them
+            score += 50
+            powerups = []
             enemies = level_5_enemies
         screen.fill((68,216,242))
         for blocks in level4_blocks:
@@ -118,6 +128,7 @@ while running:
             enemies = []
             powerups = []
             fireballs = []
+            score += 100
         screen.fill((68,216,242))
         for blocks in level5_blocks:
             blocks.draw(screen)
@@ -131,12 +142,14 @@ while running:
         if hero.rect.colliderect(coin.rect):
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
             score += 10
+            pygame.mixer.Sound.play(coin_sound)
     for powerup in powerups:
         powerup.draw(screen)
         if hero.rect.colliderect(powerup.rect):
             powerups.remove(powerup)
             hero.gain_powerup = True
             score += 50
+            pygame.mixer.Sound.play(gem_sound)
             if hero.health < 3:
                 hero.health += 1
     for fireball in fireballs:
@@ -150,6 +163,7 @@ while running:
         if hero.rect.colliderect(enemy.rect) and hero.health_timer == 0: #if we collide with enemy and we haven't hit an enemy, we lose health and gain time before we can do so again
             hero.health -= 1
             hero.health_timer = 120
+            pygame.mixer.Sound.play(hurt_sound)
         for fireball in fireballs:
             if fireball.rect.colliderect(enemy.rect):
                 fireballs.remove(fireball)
@@ -169,6 +183,9 @@ while running:
         
     screen.fill((68,216,242))
     screen.blit(text_2,(text_2_rect))
+    final_score_text = small_font.render(f"Your final score is: {score}", True, (121,84,57))
+    final_score_text_rect = (320,320)
+    screen.blit(final_score_text, (final_score_text_rect))
     pygame.display.flip()
 pygame.quit()
 
