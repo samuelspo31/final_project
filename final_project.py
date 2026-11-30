@@ -9,8 +9,8 @@ import time
 from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
 hero = Player((64,640-128))
-level1_blocks = create_level(scene_1)
-level2_blocks = create_level(scene_2)
+level1_blocks = create_level(scene_1) #assigning a variable to this function which becomes a list
+level2_blocks = create_level(scene_2) #create_level() is taking a scene, going through it, and creating a list of block used, and their locations
 level3_blocks = create_level(scene_3)
 level4_blocks = create_level(scene_4)
 level5_blocks = create_level(scene_5)
@@ -143,7 +143,7 @@ while running:
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
             score += 10
             pygame.mixer.Sound.play(coin_sound)
-    for powerup in powerups:
+    for powerup in powerups: # if there is a powerup in the list, this loop happens
         powerup.draw(screen)
         if hero.rect.colliderect(powerup.rect):
             powerups.remove(powerup)

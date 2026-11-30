@@ -7,7 +7,7 @@ jump_sound = pygame.mixer.Sound('sfx_jump.ogg')
 class Player(pygame.sprite.Sprite):
     def __init__(self, position):
         super().__init__()
-        self.character_sheet = pygame.image.load('spritesheet-characters-default.png').convert_alpha()
+        self.character_sheet = pygame.image.load('spritesheet-characters-default.png').convert_alpha() #convert alpha is similar to SRCALPHA, gets rid of messy background pixels in the whole sheet
         self.image = pygame.Rect(387,0,128,128)
         self.brown_idle = (387,0,128,128)
         
@@ -28,9 +28,9 @@ class Player(pygame.sprite.Sprite):
         if self.health_timer > 0:
             self.health_timer -= 1
         pressed_key = pygame.key.get_pressed()
-        
+        #all horizontal movements
         if pressed_key[pygame.K_d]:
-            self.image = self.brown_right
+            self.image = self.brown_right #if we move right, a new image blits
             self.vx = 7
             self.face = 'right'
         elif pressed_key[pygame.K_a]:
@@ -53,10 +53,11 @@ class Player(pygame.sprite.Sprite):
         self.rect.y += self.vy
         ground = False
         ceiling = False #setting a ground and ceiling for vertical physics
+        #ground and block physics
         for block in blocks:
             if self.rect.colliderect(block.rect): # if player collides with each block, this happens
                 if self.vy > 0:
-                    self.rect.bottom = block.rect.top
+                    self.rect.bottom = block.rect.top #if the player is falling, and their bottom rect touches a block, they will be standing still
                     self.vy = 0
                     ground = True
                 elif self.vy < 0:
@@ -64,16 +65,17 @@ class Player(pygame.sprite.Sprite):
                     ceiling_bottom = block.rect.bottom
                     if block.letter == 'C':
                         coins.append(Coin(block.rect.x, block.rect.y -64))#if block is a coin block and you collide with it, it spawns a coin
-                        block.letter = 'N'
+                        block.letter = 'N'  
                         block.image = block.inactive_coinblock #becomes inactive once you collide with it
                     elif block.letter == 'B':
                         powerups.append(Powerup(block.rect.x, block.rect.y -64))# if we collide with a powerup block, it will append a powerup to the list
                         block.letter = 'I'
                         block.image = block.inactive_powerblock
+                #a series of classes will be added to a list in the main loop, from there each class will be drawn accordingly
         if ceiling:
             self.rect.top = ceiling_bottom
             self.vy = 0
-                    
+        # vertical movement         
         if pressed_key[pygame.K_w] and ground:
                 self.vy -= 15
                 pygame.mixer.Sound.play(jump_sound)

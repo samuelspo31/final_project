@@ -1,12 +1,11 @@
 import pygame
 pygame.init()
 
-def quit_game():
+def quit_game(): #if the user clicks to exit out of the screen, it will end the program
     pygame.quit()
     exit(0)
     
 character_sheet = pygame.image.load('spritesheet-characters-default.png')
-
 enemy_sheet = pygame.image.load('spritesheet-enemies-default.png')
 tilemap = pygame.image.load('spritesheet-tiles-default.png')
 
