@@ -9,6 +9,7 @@ class Structure(pygame.sprite.Sprite):
         self.letter = letter
         self.tilemap = pygame.image.load('spritesheet-tiles-default.png').convert_alpha()
         
+        #set of blocks
         active_powerblock = pygame.Rect(390, 0, 64, 64)
         self.inactive_powerblock =  pygame.Rect(325, 0, 64, 64)  
         ground = pygame.Rect(715,585, 64,64)
@@ -19,6 +20,7 @@ class Structure(pygame.sprite.Sprite):
         self.rope_surface = pygame.Rect(650,390,64,64)
         self.flag = pygame.Rect(780,130,64,64)
         
+        #a loop used to see what letter is in what scene
         if letter == 'G':
             self.image = ground
         elif letter == 'B':
@@ -78,6 +80,7 @@ class Fireball(pygame.sprite.Sprite):
     def __init__(self,x,y,direction):
         super().__init__()
         self.rect = pygame.Rect(x,y,25,25)
+        #will fire right is player's last movement was right
         if direction == 'right':
             self.vx = 12
         else:
@@ -101,6 +104,7 @@ class Spike(pygame.sprite.Sprite):
         self.vy = speed
         
     def update(self,hero):
+        #will have a stationary x position but will move up and down
         self.rect.y += self.vy
         if self.rect.top <= self.min_y or self.rect.bottom >= self.max_y:
             self.vy *= -1
@@ -115,12 +119,14 @@ class Blob(pygame.sprite.Sprite):
         self.image = pygame.Rect(0,325,64,64)
         self.rect = pygame.Rect(x,y,64,64)
         self.speed = speed
+        
     def update(self,hero):
+        #horizontal speed that will track the player
         if self.rect.centerx < hero.rect.centerx:
             self.rect.x += self.speed
         elif self.rect.centerx > hero.rect.centerx:
             self.rect.x -= self.speed
-        
+        #vertical speed that tracks the player
         if self.rect.centery < hero.rect.centery:
             self.rect.y += self.speed
         elif self.rect.centery > hero.rect.centery:

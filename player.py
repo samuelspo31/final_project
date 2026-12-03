@@ -47,8 +47,8 @@ class Player(pygame.sprite.Sprite):
                 if self.vx > 0:
                     self.rect.right = block.rect.left
                 if self.vx < 0:
-                    self.rect.left = block.rect.right    
-        
+                    self.rect.left = block.rect.right
+                
         self.vy += .5
         self.rect.y += self.vy
         ground = False

@@ -10,6 +10,8 @@ from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
 hero = Player((64,640-128))
 
+state = "Game Over"
+
 level1_blocks = create_level(scene_1) #assigning a variable to this function which becomes a list
 level2_blocks = create_level(scene_2) #create_level() is taking a scene, going through it, and creating a list of block used, and their locations
 level3_blocks = create_level(scene_3)
@@ -129,25 +131,32 @@ while running:
     
         
     elif my_screen == 'level_5':
-        if hero.rect.left > 1280:
+        #this loop tests when the character hits the flag and at what height
+        if hero.rect.right > 18*64 - 32:
+            state = "You Win!"
             coins = []
             running = False
             enemies = []
             powerups = []
             fireballs = []
-            score += 100
+            #gives a certain score if the player is at a certain height when he touches the flag
+            if hero.rect.bottom < 3*64:
+                score += 250
+            else:
+                score +=50
+            
         screen.fill((68,216,242))
         for blocks in level5_blocks:
             blocks.draw(screen)
+            
         for coin in coins:
             coin.draw(screen)
         hero.update(level5_blocks,coins,powerups)
         hero.draw(screen)
-        
+            
     if hero.rect.top > 640 or hero.health == 0:
-        
         running = False #if hero falls or dies game is over
-    
+            
     for coin in coins:
         if hero.rect.colliderect(coin.rect):
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
@@ -182,7 +191,10 @@ while running:
                 fireballs.remove(fireball)
                 enemies.remove(enemy)
                 score += 50
-                
+    #dynamic texts for the game, one for health and one for score
+    health_text = smaller_font.render(f"Health: {hero.health}", True, (121,84,57))
+    health_text_rect = (17*64,32)
+    screen.blit(health_text, (health_text_rect))            
     score_text = small_font.render(f"{score}", True, (100, 84, 27))
     score_text_rect = (32, 32)
     screen.blit(score_text,(score_text_rect))
@@ -196,6 +208,7 @@ while running:
             quit_game()
         
     screen.fill((68,216,242))
+    text_2 = font.render(f"{state}", True, (242, 168, 54))
     screen.blit(text_2,(text_2_rect))
     final_score_text = small_font.render(f"Your final score is: {score}", True, (121,84,57))
     final_score_text_rect = (320,320)
