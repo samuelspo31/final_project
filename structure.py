@@ -1,6 +1,7 @@
 import pygame
 from utilities import *
 pygame.init()
+from random import randint
 
 class Structure(pygame.sprite.Sprite):
     def __init__(self, letter, x, y): 
@@ -134,3 +135,24 @@ class Blob(pygame.sprite.Sprite):
     
     def draw(self, screen):
         screen.blit(self.enemy_sheet, self.rect, self.image)
+
+#slime class is the same as Spike but moves in the x direction
+class Slime(pygame.sprite.Sprite):
+    def __init__(self, x, y, min_x, max_x, speed):
+        super().__init__()
+        self.enemy_sheet = pygame.image.load('spritesheet-enemies-default.png').convert_alpha()
+        self.image = pygame.Rect(65, 390, 64, 64)
+        self.rect = pygame.Rect(x,y,64,64)
+        self.min_x = min_x
+        self.max_x = max_x
+        self.vx = speed
+        
+    def update(self,hero):
+        #will have a stationary y position but will move left and right
+        self.rect.x += self.vx
+        if self.rect.left <= self.min_x or self.rect.right >= self.max_x:
+            self.vx *= -1
+            
+    def draw(self,screen):
+        screen.blit(self.enemy_sheet, self.rect, self.image)
+

@@ -23,13 +23,15 @@ coins = []
 powerups = []
 fireballs = []
 #list of enemies for each level
-level_1_enemies = [Blob(1000, 640-64)]
+level_1_enemies = [Blob(1000, 640-64),
+                   Slime(16*64, 8*64, 12*64, 18*64, 1)]
 level_2_enemies = [Spike(8*64, 320, 64*3, 640),
                    Spike(7*64, 500, 64*3, 640)]
 level_3_enemies = [Spike(9*64, 300, 64*4, 640-64),
                    Spike(8*64, 300, 64*4, 640-64)]
 level_4_enemies = [Blob(1200, 500, speed = 1),
-                   Blob(500, 320)]
+                   Blob(500, 320),
+                   Slime(14*64, 5*64, 14*64, 18*64, 3)]
 level_5_enemies = [Blob(1120, 640-64, speed = 4),
                    Spike(7*64, 320, 0, 640)]
 enemies = level_1_enemies
@@ -179,7 +181,7 @@ while running:
         if fireball.rect.right < 0 or fireball.rect.left >1280:
             fireballs.remove(fireball)
             
-    for enemy in enemies:
+    for enemy in enemies: #drawing the enemy and implementing a health/collide system
         enemy.update(hero)
         enemy.draw(screen)
         if hero.rect.colliderect(enemy.rect) and hero.health_timer == 0: #if we collide with enemy and we haven't hit an enemy, we lose health and gain time before we can do so again

@@ -32,7 +32,7 @@ class Player(pygame.sprite.Sprite):
         if pressed_key[pygame.K_d]:
             self.image = self.brown_right #if we move right, a new image blits
             self.vx = 7
-            self.face = 'right'
+            self.face = 'right' #for fireball direction
         elif pressed_key[pygame.K_a]:
             self.image = self.brown_left
             self.vx = -7
@@ -40,7 +40,8 @@ class Player(pygame.sprite.Sprite):
         else:       
             self.image = self.brown_idle
             self.vx = 0
-            
+        
+        #implentation of physics, if the player hits a block, the velocity will change to 0
         self.rect.x += self.vx
         for block in blocks:
             if self.rect.colliderect(block.rect):
@@ -49,11 +50,12 @@ class Player(pygame.sprite.Sprite):
                 if self.vx < 0:
                     self.rect.left = block.rect.right
                 
-        self.vy += .5
+        self.vy += .5 #Gravity
         self.rect.y += self.vy
         ground = False
         ceiling = False #setting a ground and ceiling for vertical physics
         #ground and block physics
+        #ground physics and dynamic tiles
         for block in blocks:
             if self.rect.colliderect(block.rect): # if player collides with each block, this happens
                 if self.vy > 0:
@@ -72,6 +74,7 @@ class Player(pygame.sprite.Sprite):
                         block.letter = 'I'
                         block.image = block.inactive_powerblock
                 #a series of classes will be added to a list in the main loop, from there each class will be drawn accordingly
+        #vertical physics
         if ceiling:
             self.rect.top = ceiling_bottom
             self.vy = 0
