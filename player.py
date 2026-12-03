@@ -1,5 +1,5 @@
 import pygame
-from utilites import *
+from utilities import *
 pygame.init()
 from structure import *
 jump_sound = pygame.mixer.Sound('sfx_jump.ogg')

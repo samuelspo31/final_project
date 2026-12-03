@@ -1,5 +1,5 @@
 import pygame
-from utilites import *
+from utilities import *
 pygame.init()
 
 class Structure(pygame.sprite.Sprite):
@@ -15,22 +15,44 @@ class Structure(pygame.sprite.Sprite):
         platform = pygame.Rect(1040, 0,64,64)
         active_coinblock = pygame.Rect(130,0,64,64)
         self.inactive_coinblock = pygame.Rect(65,0,64,64)
+        self.rope = pygame.Rect(715,390,64,64)
+        self.rope_surface = pygame.Rect(650,390,64,64)
+        self.flag = pygame.Rect(780,130,64,64)
         
         if letter == 'G':
             self.image = ground
         elif letter == 'B':
             self.image = active_powerblock
         elif letter == 'I':
-            self.image = inactive_powerblock
+            self.image = self.inactive_powerblock
         elif letter == 'P':
             self.image = platform
         elif letter == 'C':
             self.image = active_coinblock
         elif letter == 'N':
             self.image = self.inactive_coinblock
-                          
+        elif letter == 'R':
+            self.image = self.rope
+        elif letter == 'F':
+            self.image = self.rope_surface
+        elif letter == 'W':
+            self.image = self.flag
+            self.rect = pygame.Rect(x+22, y, 64,64) #moving self.rect so that the flag looks aligned to the ropes
+            
     def draw(self, screen):
         screen.blit(self.tilemap, self.rect, self.image)
+        
+def create_level(scene):
+        blocks = [] #will contain every block I will use
+        y = 0 #starts at the top of the screen
+        for row in scene: 
+            x = 0 #starts at the left of the screen
+            for letter in row:
+                if letter in ('G', 'B', 'I', 'P', 'C', 'N', 'R', 'F', 'W'):
+                    blocks.append(Structure(letter,x,y)) #appends the image to the list
+                x+=64
+            y+=64 #by adding x and y, a block will be blitted at a certain x and y
+        return blocks #returns the blocks in a level
         
 class Coin(pygame.sprite.Sprite):
     def __init__(self, x,y):
@@ -41,19 +63,6 @@ class Coin(pygame.sprite.Sprite):
         
     def draw(self, screen):
         screen.blit(self.tilemap, self.rect, self.image)
-        
-
-def create_level(level):
-        blocks = [] #will contain every block I will use
-        y = 0 #starts at the top of the screen
-        for row in level: 
-            x = 0 #starts at the left of the screen
-            for letter in row:
-                if letter in ('G', 'B', 'I', 'P', 'C', 'N'):
-                    blocks.append(Structure(letter,x,y)) #appends the image to the list
-                x+=64
-            y+=64 #by adding x and y, a block will be blitted at a certain x and y
-        return blocks #returns the blocks in a level
     
 class Powerup(pygame.sprite.Sprite):
     def __init__(self, x, y):

@@ -1,6 +1,6 @@
 import pygame
 pygame.init()
-from utilites import *
+from utilities import *
 from structure import *
 screen = pygame.display.set_mode((1280, 640))
 clock = pygame.Clock()
@@ -9,15 +9,18 @@ import time
 from player import Player
 my_screen = 'level_1' #using this variable to set up multiple levels/screens
 hero = Player((64,640-128))
+
 level1_blocks = create_level(scene_1) #assigning a variable to this function which becomes a list
 level2_blocks = create_level(scene_2) #create_level() is taking a scene, going through it, and creating a list of block used, and their locations
 level3_blocks = create_level(scene_3)
 level4_blocks = create_level(scene_4)
 level5_blocks = create_level(scene_5)
+#set initial conditions
 score = 0
 coins = []
 powerups = []
 fireballs = []
+#list of enemies for each level
 level_1_enemies = [Blob(1000, 640-64)]
 level_2_enemies = [Spike(8*64, 320, 64*3, 640),
                    Spike(7*64, 500, 64*3, 640)]
@@ -28,6 +31,7 @@ level_4_enemies = [Blob(1200, 500, speed = 1),
 level_5_enemies = [Blob(1120, 640-64, speed = 4),
                    Spike(7*64, 320, 0, 640)]
 enemies = level_1_enemies
+#first main screen loop
 running = True
 while running:
     for event in pygame.event.get():
@@ -42,7 +46,7 @@ while running:
     screen.blit(instructions_1, (instructions_1_rect))
     pygame.display.flip()
     
-
+#gameplay loop
 running = True
 while running:
     for event in pygame.event.get():
@@ -52,23 +56,24 @@ while running:
             if hero.gain_powerup:
                 fireballs.append(Fireball(hero.rect.centerx, hero.rect.centery, hero.face))
                 pygame.mixer.Sound.play(throw_sound)
+                # if you hit spacebar and gain a powerup, you can shoot fireballs
     if my_screen == 'level_1':
             
         if hero.rect.left > 1280: #when character's left rectanlge goes past screen, a new screen blits
             my_screen = 'level_2'
-            coins = []
+            coins = [] #resetting coins to nothing so that they don't stay on the screen when not picked up
             powerups = []
             score += 50
             enemies = level_2_enemies
             hero.rect.left = 0 # sets new position for next screen
-        screen.fill((68,216,242))
-        for blocks in level1_blocks:
+        
+        screen.fill((68,216,242))     
+        for blocks in level1_blocks: #draws the level
             blocks.draw(screen)
-        for coin in coins:
+        for coin in coins: # draws the coins
             coin.draw(screen)
         hero.update(level1_blocks,coins,powerups)
         hero.draw(screen)
-    
         
     elif my_screen == 'level_2':
         if hero.rect.left > 1280:
@@ -78,6 +83,7 @@ while running:
             powerups = []
             score += 50
             enemies = level_3_enemies
+            
         screen.fill((68,216,242))
         for blocks in level2_blocks:
             blocks.draw(screen)
@@ -86,7 +92,6 @@ while running:
         hero.update(level2_blocks,coins,powerups)
         hero.draw(screen)
     
-        
     elif my_screen == 'level_3':
         if hero.rect.left > 1280:
             my_screen = 'level_4'
@@ -95,6 +100,7 @@ while running:
             powerups = []
             score += 50
             enemies = level_4_enemies
+            
         screen.fill((68,216,242))
         for blocks in level3_blocks:
             blocks.draw(screen)
@@ -108,10 +114,11 @@ while running:
         if hero.rect.left > 1280:
             my_screen = 'level_5'
             hero.rect.left = 0
-            coins = [] # setting coins to nothing for the next screen so they don't appear on the next screen if you don't collect them
+            coins = [] 
             score += 50
             powerups = []
             enemies = level_5_enemies
+            
         screen.fill((68,216,242))
         for blocks in level4_blocks:
             blocks.draw(screen)
@@ -136,13 +143,17 @@ while running:
             coin.draw(screen)
         hero.update(level5_blocks,coins,powerups)
         hero.draw(screen)
+        
     if hero.rect.top > 640 or hero.health == 0:
-        running = False
+        
+        running = False #if hero falls or dies game is over
+    
     for coin in coins:
         if hero.rect.colliderect(coin.rect):
             coins.remove(coin) # used this for the level with two coins, that way when you collide with one, they both don't disappear
             score += 10
             pygame.mixer.Sound.play(coin_sound)
+            
     for powerup in powerups: # if there is a powerup in the list, this loop happens
         powerup.draw(screen)
         if hero.rect.colliderect(powerup.rect):
@@ -152,11 +163,13 @@ while running:
             pygame.mixer.Sound.play(gem_sound)
             if hero.health < 3:
                 hero.health += 1
+                
     for fireball in fireballs:
         fireball.update()
         fireball.draw(screen)
         if fireball.rect.right < 0 or fireball.rect.left >1280:
             fireballs.remove(fireball)
+            
     for enemy in enemies:
         enemy.update(hero)
         enemy.draw(screen)
@@ -169,6 +182,7 @@ while running:
                 fireballs.remove(fireball)
                 enemies.remove(enemy)
                 score += 50
+                
     score_text = small_font.render(f"{score}", True, (100, 84, 27))
     score_text_rect = (32, 32)
     screen.blit(score_text,(score_text_rect))
@@ -178,7 +192,7 @@ while running:
 running = True
 while running:
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+        if event.type == pygame.QUIT or event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             quit_game()
         
     screen.fill((68,216,242))
@@ -188,5 +202,3 @@ while running:
     screen.blit(final_score_text, (final_score_text_rect))
     pygame.display.flip()
 pygame.quit()
-
-            
